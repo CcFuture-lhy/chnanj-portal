@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHNANJ — Cannabis &amp; Hemp Networking Association of New Jersey</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23123526'/><path d='M16 6l3 7.5 7 1.3-5.2 4.8 1.3 7L16 23l-6.1 3.6 1.3-7L6 14.8l7-1.3L16 6z' fill='none' stroke='%23E7D29B' stroke-width='1.8'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="brand">
+        <div class="brand-seal" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L14.6 8.2L21 9.5L16 14L17.2 20.5L12 17.2L6.8 20.5L8 14L3 9.5L9.4 8.2L12 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-abbr">CHNANJ</div>
+          <div class="brand-full">Cannabis &amp; Hemp Networking Association NJ</div>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#directory">Membership Directory</a>
+        <a href="#blogs">Blogs</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#resources">Resources</a>
+        <a href="#contact">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="openLoginBtn" class="btn-outline" type="button">Member Login</button>
+        <button id="openJoinBtn" class="btn-forest" type="button">Join</button>
+        <button id="mobileToggle" class="mobile-btn" type="button" aria-label="Toggle menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-kicker">New Jersey Chapter &middot; Sister Network to CHNANY</p>
+          <h1>Cannabis &amp; Hemp Networking Association of New Jersey</h1>
+          <p class="hero-lead">
+            Committed to building a trusted, closed professional community where New Jersey&rsquo;s licensed operators, legal counsel, CPAs, and industry leaders exchange knowledge and advance the integrity of the Garden State&rsquo;s cannabis and hemp sectors.
+          </p>
+          <div class="hero-cta">
+            <button id="heroJoinBtn" class="btn-forest large" type="button">Become a Member</button>
+            <a href="#directory" class="btn-outline large">Browse NJ Directory</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Association overview">
+          <div class="hero-card-head">Garden State Closed Network</div>
+          <p class="hero-card-text">
+            Following the established governance of CHNANY, CHNANJ connects vetted executives across North, Central, and South Jersey through monthly roundtables and curated introductions.
+          </p>
+          <div class="hero-stats">
+            <div>
+              <strong id="statMemberCount">12</strong>
+              <span>Featured NJ Firms</span>
+            </div>
+            <div>
+              <strong>6</strong>
+              <span>Industry Verticals</span>
+            </div>
+            <div>
+              <strong>7</strong>
+              <span>NJ Counties Represented</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT & MEMBERSHIP GUIDELINES -->
+    <section id="about" class="section">
+      <div class="container two-col-split">
+        <div class="editorial-col">
+          <h2>About CHNANJ</h2>
+          <p>
+            The Cannabis &amp; Hemp Networking Association of New Jersey (CHNANJ) is committed to building a professional community where ideas, compliance insights, and vetted referrals are openly exchanged among businesses operating in the legal New Jersey cannabis and hemp industries.
+          </p>
+          <p>
+            Through structured executive networking, CHNANJ cultivates a community of like-minded entrepreneurs and advisors working together to solve operational challenges under NJCRC regulations, support responsible growth, and elevate the credibility and fairness of our industry.
+          </p>
+        </div>
+
+        <div class="guidelines-card">
+          <h3>Membership Guidelines</h3>
+          <p>
+            The <strong>Cannabis &amp; Hemp Networking Association NJ</strong> operates as a <strong>CLOSED NETWORK</strong>. Consistent attendance, peer referrals, and active history with the group determine who is invited to become or remain a member.
+          </p>
+          <ul class="guideline-list">
+            <li>Licensed NJ operators, accredited advisors, and verified B2B service firms</li>
+            <li>Attendance and peer-conduct standards reviewed semi-annually</li>
+            <li>Zero cold-solicitation policy; introductions built on long-term relationships</li>
+          </ul>
+          <button id="guidelinesJoinBtn" class="btn-forest" type="button">Request Membership Review</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW JERSEY MEMBER DIRECTORY (CORE DELIVERABLE) -->
+    <section id="directory" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>New Jersey Member Directory</h2>
+            <p>Search vetted CHNANJ member firms across New Jersey by specialty, county, or company name.</p>
+          </div>
+          <div id="dirResultCount" class="result-count"></div>
+        </div>
+
+        <div class="dir-toolbar">
+          <div class="search-field">
+            <input id="dirSearch" type="search" placeholder="Search member name, firm, service, or city (e.g., Newark, Hoboken, NJCRC)..." />
+          </div>
+          <select id="dirCategory" aria-label="Filter by industry category">
+            <option value="all">All Industry Categories</option>
+            <option value="Legal & Compliance">Legal &amp; Compliance</option>
+            <option value="Accounting & Advisory">Accounting &amp; Advisory</option>
+            <option value="Cultivation & Manufacturing">Cultivation &amp; Manufacturing</option>
+            <option value="Dispensary & Retail">Dispensary &amp; Retail</option>
+            <option value="Cybersecurity & IT">Cybersecurity &amp; IT</option>
+            <option value="Banking & Insurance">Banking &amp; Insurance</option>
+          </select>
+          <select id="dirCounty" aria-label="Filter by New Jersey county">
+            <option value="all">All NJ Counties</option>
+            <option value="Bergen">Bergen County</option>
+            <option value="Essex">Essex County</option>
+            <option value="Hudson">Hudson County</option>
+            <option value="Mercer">Mercer County</option>
+            <option value="Middlesex">Middlesex County</option>
+            <option value="Monmouth">Monmouth County</option>
+            <option value="Camden">Camden County</option>
+          </select>
+        </div>
+
+        <div id="directoryGrid" class="directory-grid"></div>
+      </div>
+    </section>
+
+    <!-- LATEST NEWS & BLOG -->
+    <section id="blogs" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Latest News &amp; Blog</h2>
+            <p>Regulatory briefings, operational insights, and event recaps for New Jersey cannabis professionals.</p>
+          </div>
+        </div>
+        <div id="blogGrid" class="blog-grid"></div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section section-tinted">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Event Gallery</h2>
+            <p>Highlights from recent New Jersey executive roundtables, regulatory panels, and Tri-State mixers.</p>
+          </div>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>New Jersey Industry Resources</h2>
+            <p>Curated regulatory agencies, financing portals, and compliance references for NJ operators.</p>
+          </div>
+        </div>
+        <div class="resource-grid">
+          <div class="resource-card">
+            <span class="res-tag">Regulatory</span>
+            <h3>NJ Cannabis Regulatory Commission (NJCRC)</h3>
+            <p>Official licensing guidance, municipal approval checklists, and adult-use/medicinal regulatory bulletins for New Jersey.</p>
+            <span class="res-url">nj.gov/cannabis</span>
+          </div>
+          <div class="resource-card">
+            <span class="res-tag">Funding &amp; Grants</span>
+            <h3>NJEDA Cannabis Business Development</h3>
+            <p>Seed equity grants, joint venture technical assistance, and capital programs supporting New Jersey cannabis entrepreneurs.</p>
+            <span class="res-url">njeda.gov</span>
+          </div>
+          <div class="resource-card">
+            <span class="res-tag">Sister Chapter</span>
+            <h3>CHNANY — New York Association</h3>
+            <p>Cross-Hudson member collaboration, joint Tri-State executive panels, and shared regional policy discussions.</p>
+            <span class="res-url">chnany.com</span>
+          </div>
+          <div class="resource-card">
+            <span class="res-tag">Security &amp; Tax</span>
+            <h3>280E Advisory &amp; Cannabis Cybersecurity</h3>
+            <p>Member-vetted best practices for Metrc seed-to-sale integrations, POS hardening, and compliant NJ tax reporting.</p>
+            <span class="res-url">Member Resource Kit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section section-dark">
+      <div class="container contact-grid">
+        <div>
+          <h2>Contact CHNANJ</h2>
+          <p class="contact-lead">
+            Interested in attending an upcoming New Jersey roundtable, sponsoring a chapter panel, or updating your directory listing? Send our chapter board a direct inquiry.
+          </p>
+          <div class="contact-meta">
+            <div><strong>Chapter Territory:</strong> State of New Jersey (North, Central &amp; South NJ)</div>
+            <div><strong>Website:</strong> www.chnanj.com</div>
+            <div><strong>General Inquiries:</strong> board@chnanj.com</div>
+          </div>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+          <div class="form-two">
+            <label>
+              <span>Full Name</span>
+              <input name="name" type="text" required placeholder="Your name" />
+            </label>
+            <label>
+              <span>Company / Firm</span>
+              <input name="company" type="text" required placeholder="Company name" />
+            </label>
+          </div>
+          <label>
+            <span>Email Address</span>
+            <input name="email" type="email" required placeholder="you@company.com" />
+          </label>
+          <label>
+            <span>Message</span>
+            <textarea name="message" rows="4" required placeholder="Tell us about your New Jersey cannabis or hemp business and how you would like to connect..."></textarea>
+          </label>
+          <button class="btn-brass" type="submit">Send Inquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Cannabis &amp; Hemp Networking Association of New Jersey (CHNANJ)</strong>
+        <p>Closed professional network dedicated to compliant growth across New Jersey&rsquo;s legal cannabis and hemp ecosystem.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#directory">Member Directory</a>
+        <a href="#blogs">Blogs</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL: MEMBER PROFILE DETAIL -->
+  <div id="memberModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="memberModalTitle">Member Profile</h3>
+        <button class="icon-btn close-modal" data-close="memberModal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="memberModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: BLOG ARTICLE READER -->
+  <div id="blogModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3 id="blogModalTitle">Article</h3>
+        <button class="icon-btn close-modal" data-close="blogModal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="blogModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: JOIN APPLICATION -->
+  <div id="joinModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Apply for CHNANJ Membership</h3>
+        <button class="icon-btn close-modal" data-close="joinModal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="joinForm" class="modal-form">
+        <p class="modal-note">CHNANJ operates as a vetted closed network. Submit your credentials below for Membership Committee review.</p>
+        <div class="form-two">
+          <label><span>Full Name</span><input name="name" type="text" required /></label>
+          <label><span>Title / Role</span><input name="role" type="text" required placeholder="e.g., Managing Partner" /></label>
+        </div>
+        <div class="form-two">
+          <label><span>Company Name</span><input name="company" type="text" required /></label>
+          <label>
+            <span>NJ County</span>
+            <select name="county">
+              <option>Bergen</option><option>Essex</option><option>Hudson</option>
+              <option>Mercer</option><option>Middlesex</option><option>Monmouth</option><option>Camden</option>
+            </select>
+          </label>
+        </div>
+        <label><span>Work Email</span><input name="email" type="email" required /></label>
+        <label><span>Referring Member (if applicable)</span><input name="referrer" type="text" placeholder="Optional" /></label>
+        <div class="modal-actions">
+          <button class="btn-outline close-modal" data-close="joinModal" type="button">Cancel</button>
+          <button class="btn-forest" type="submit">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: MEMBER LOGIN -->
+  <div id="loginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card compact">
+      <div class="modal-head">
+        <h3>CHNANJ Member Login</h3>
+        <button class="icon-btn close-modal" data-close="loginModal" type="button" aria-label="Close">&times;</button>
+      </div>
+      <form id="loginForm" class="modal-form">
+        <label><span>Member Email</span><input type="email" required placeholder="member@firm.com" /></label>
+        <label><span>Password</span><input type="password" required placeholder="••••••••" /></label>
+        <div class="modal-actions">
+          <button class="btn-outline close-modal" data-close="loginModal" type="button">Cancel</button>
+          <button class="btn-forest" type="submit">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
