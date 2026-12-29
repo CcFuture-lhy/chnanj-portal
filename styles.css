@@ -645,6 +645,14 @@ a { color: inherit; text-decoration: none; }
 }
 
 @media (max-width: 640px) {
+  .container { padding: 0 16px; }
+  .nav-bar { height: 64px; gap: 10px; }
+  .brand-seal { width: 34px; height: 34px; }
+  .brand-full { display: none; }
+  .nav-actions .btn-outline { padding: 7px 10px; font-size: 12.5px; }
+  .nav-actions .btn-forest { padding: 7px 12px; font-size: 12.5px; }
   .directory-grid, .blog-grid, .gallery-grid, .resource-grid, .form-two { grid-template-columns: 1fr; }
   .hero h1 { font-size: 28px; }
+  .hero-stats { grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .hero-stats strong { font-size: 20px; }
 }
